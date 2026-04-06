@@ -1,91 +1,135 @@
-# Demo CRUD de Empleados con React Native y Expo
+- ✔️ Listar empleados desde una API REST
+- ✔️ Crear nuevos empleados
+- ✔️ Editar empleados existentes
+- ✔️ Eliminar empleados con confirmación
+- ✔️ Validar campos obligatorios
+- ✔️ Validar salario numérico
+- ✔️ Buscar empleados por nombre
+- ✔️ Mostrar mensajes de éxito y error
 
-Aplicacion movil de ejemplo pensada para estudiantes principiantes del SENA. La app consume una API REST real de empleados y muestra de forma sencilla las operaciones CRUD.
+---
 
-## API usada
+## 🌐 API utilizada
 
-La aplicacion usa este recurso:
+La aplicación consume el siguiente backend:
 
-`https://nodejs-test-tfzg.onrender.com/api/empleados`
+```txt
+https://nodejs-test-tfzg.onrender.com/api/empleados
+Endpoints usados:
+GET /api/empleados
+POST /api/empleados
+GET /api/empleados/:id
+PUT /api/empleados/:id
+DELETE /api/empleados/:id
+Campos del empleado:
+_id
+name
+position
+office
+salary
+📂 Estructura del proyecto
+app_adso_android/
+│
+├── App.js
+├── package.json
+├── README.md
+├── .gitignore
+│
+└── src/
+    ├── components/
+    │   ├── EmployeeForm.js
+    │   ├── EmployeeItem.js
+    │   └── MessageBox.js
+    │
+    ├── screens/
+    │   ├── EmployeeListScreen.js
+    │   ├── CreateEmployeeScreen.js
+    │   └── EditEmployeeScreen.js
+    │
+    └── services/
+        └── api.js
+🧠 Descripción técnica de la solución
+App.js
 
-Endpoints disponibles:
+Configura la navegación principal de la aplicación usando React Navigation.
 
-- `GET /api/empleados`: consultar empleados
-- `POST /api/empleados`: crear empleado
-- `GET /api/empleados/:id`: consultar un empleado
-- `PUT /api/empleados/:id`: actualizar empleado
-- `DELETE /api/empleados/:id`: eliminar empleado
+src/services/api.js
 
-## Campos del empleado
+Centraliza la comunicación con la API REST y contiene las funciones CRUD:
 
-Segun la respuesta del servicio, cada empleado maneja estos campos:
+consultar empleados,
+consultar uno por ID,
+crear,
+actualizar,
+eliminar.
+src/screens/EmployeeListScreen.js
 
-- `_id`
-- `name`
-- `position`
-- `office`
-- `salary`
+Pantalla principal donde se:
 
-Ejemplo:
+consulta el backend,
+lista la información,
+filtra empleados por nombre,
+permite editar o eliminar.
+src/screens/CreateEmployeeScreen.js
 
-```json
-[
-  {
-    "_id": "emp-demo-1",
-    "name": "Ana Gomez",
-    "position": "Desarrolladora",
-    "office": "Bogota",
-    "salary": 4200
-  }
-]
-```
+Pantalla encargada de registrar nuevos empleados.
 
-## Estructura del proyecto
+src/screens/EditEmployeeScreen.js
 
-- `App.js`: configura la navegacion principal
-- `src/screens/EmployeeListScreen.js`: pantalla de lista de empleados
-- `src/screens/CreateEmployeeScreen.js`: pantalla para crear empleados
-- `src/screens/EditEmployeeScreen.js`: pantalla para editar empleados
-- `src/services/api.js`: URL base y funciones para consumir la API
-- `src/components/EmployeeForm.js`: formulario reutilizable de crear y editar
-- `src/components/EmployeeItem.js`: tarjeta visual de cada empleado
-- `src/components/MessageBox.js`: mensajes simples de exito o error
+Pantalla encargada de editar un empleado existente.
 
-## Como ejecutar
+src/components/EmployeeForm.js
 
-1. Instalar dependencias:
+Formulario reutilizable para crear y actualizar empleados.
 
-```bash
+src/components/EmployeeItem.js
+
+Componente visual que representa cada empleado en la lista.
+
+src/components/MessageBox.js
+
+Componente encargado de mostrar mensajes de éxito o error.
+
+▶️ Cómo ejecutar el proyecto
+1. Clonar el repositorio
+git clone https://github.com/Santystar/App-mobile-y-APK.git
+2. Entrar al proyecto
+cd app_adso_android
+3. Instalar dependencias
 npm install
-```
-
-2. Iniciar Expo:
-
-```bash
+4. Iniciar Expo
 npm start
-```
+5. Probar en el celular
+Instalar Expo Go
+Escanear el código QR generado
+Ejecutar la aplicación
+🧪 Pruebas funcionales realizadas
 
-3. Abrir en un emulador Android o en Expo Go.
+Se realizaron pruebas manuales desde Expo Go para validar:
 
-## Que aprende el estudiante con este proyecto
+carga del listado de empleados,
+registro de empleados,
+edición de datos,
+eliminación de registros,
+validación de campos vacíos,
+validación del salario,
+filtrado por nombre.
+🚀 Mejoras implementadas sobre la base inicial
 
-- Como organizar una app React Native con una estructura simple
-- Como consumir una API REST real con `fetch`
-- Como listar registros en una `FlatList`
-- Como reutilizar un formulario para crear y editar
-- Como mostrar mensajes de exito y error
-- Como conectar la navegacion con acciones CRUD
+Durante el desarrollo se realizaron mejoras sobre la estructura base del proyecto, incluyendo:
 
-## Donde cambiar la URL de la API
+limpieza del repositorio con .gitignore,
+mejora visual del manejo del salario,
+mejora del manejo de respuestas en la API,
+implementación de búsqueda por nombre,
+organización y depuración del flujo de trabajo con Git.
+👨‍💻 Autor
 
-La URL base se encuentra en:
+Santiago Cordoba Arroyave
+Aprendiz SENA
+Programa: Análisis y Desarrollo de Software
 
-`src/services/api.js`
+📄 Evidencia académica
 
-Busca esta linea:
-
-```javascript
-export const BASE_URL = 'https://nodejs-test-tfzg.onrender.com/api/empleados';
-```
-
-Si deseas usar otra API, cambia esa direccion y adapta los campos del formulario segun la estructura del nuevo recurso.
+Evidencia: GA8-220501096-AA2-EV02
+Nombre: APK (desarrollar módulos móvil según requerimientos del proyecto)
