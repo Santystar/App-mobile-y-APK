@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -6,6 +6,7 @@ import {
   RefreshControl,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -19,6 +20,7 @@ export default function EmployeeListScreen({ navigation, route }) {
   const [refreshing, setRefreshing] = useState(false);
   // Este mensaje se usa para mostrar confirmaciones o errores despues de navegar.
   const [message, setMessage] = useState(route.params?.message || '');
+  const [search, setSearch] = useState('');
 
   // Esta funcion consulta el listado desde la API.
   async function loadEmployees(showRefresh = false) {
@@ -50,6 +52,16 @@ export default function EmployeeListScreen({ navigation, route }) {
     }, [route.params?.message])
   );
 
+  useEffect(() => {
+  if (message) {
+    const timer = setTimeout(() => {
+      setMessage('');
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }
+  }, [message]);
+
   async function handleDelete(id) {
     try {
       await deleteEmployee(id);
@@ -69,6 +81,11 @@ export default function EmployeeListScreen({ navigation, route }) {
     navigation.navigate('Editar', { employeeId: employee._id, employee });
   }
 
+  const filteredEmployees = employees.filter((employee) =>
+  employee.name.toLowerCase().includes(search.toLowerCase())
+  );
+
+
   if (loading) {
     return (
       <View style={styles.centered}>
@@ -82,12 +99,19 @@ export default function EmployeeListScreen({ navigation, route }) {
     <View style={styles.container}>
       <MessageBox type={message.toLowerCase().includes('error') ? 'error' : 'success'} message={message} />
 
+      <TextInput
+        style={styles.searchInput}
+        placeholder="Buscar por nombre..."
+        value={search}
+        onChangeText={setSearch}
+      />
+
       <Pressable style={styles.addButton} onPress={() => navigation.navigate('Crear')}>
         <Text style={styles.addButtonText}>Agregar empleado</Text>
       </Pressable>
 
       <FlatList
-        data={employees}
+        data={filteredEmployees}
         // _id es la llave real que entrega la API.
         keyExtractor={(item) => String(item._id)}
         renderItem={({ item }) => (
@@ -142,4 +166,15 @@ const styles = StyleSheet.create({
     color: '#6B7280',
     marginTop: 20,
   },
+
+  searchInput: {
+  borderWidth: 1,
+  borderColor: '#D1D5DB',
+  borderRadius: 12,
+  paddingHorizontal: 12,
+  paddingVertical: 10,
+  backgroundColor: '#FFFFFF',
+  marginBottom: 12,
+},
+
 });

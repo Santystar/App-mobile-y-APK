@@ -21,7 +21,9 @@ export default function EmployeeItem({ employee, onEdit, onDelete }) {
         <Text style={styles.name}>{employee.name}</Text>
         <Text style={styles.detail}>Cargo: {employee.position}</Text>
         <Text style={styles.detail}>Oficina: {employee.office}</Text>
-        <Text style={styles.detail}>Salario: ${employee.salary}</Text>
+        <Text style={styles.detail}>
+        Salario: ${Number(employee.salary).toLocaleString('es-CO')}
+        </Text>
       </View>
 
       <View style={styles.actions}>

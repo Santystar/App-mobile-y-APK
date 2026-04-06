@@ -14,7 +14,13 @@ async function request(url, options = {}) {
     });
 
     const text = await response.text();
-    const data = text ? JSON.parse(text) : {};
+    let data = {};
+
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        data = {};
+    }
 
     if (!response.ok) {
       const message =
